@@ -62,3 +62,57 @@ Otvaranjem povijesti (History) i vraćanjem datoteke ili projekta na stariji com
 
 ## 16. Na koji način možeš provjeriti status projekta i koje datoteke su izmijenjene?
 U **Source Control** panelu vidiš sve izmijenjene datoteke i njihove statuse (modified, added, deleted).
+
+Unity direktoriji
+Assets
+
+Direktorij Assets sadrži sve resurse projekta kao što su skripte, modeli, teksture, materijali, scene i audio datoteke.
+Ovo je glavni direktorij u kojem se razvija sadržaj igre i mora biti uključen u Git repozitorij.
+
+Library
+
+Direktorij Library sadrži privremene i generirane datoteke koje Unity automatski stvara za brže učitavanje projekta.
+Ovaj direktorij se ne sprema u Git, jer se može ponovno generirati pri otvaranju projekta.
+
+Logs
+
+Direktorij Logs sadrži zapise (logove) koje Unity koristi za dijagnostiku i praćenje rada aplikacije.
+Ove datoteke nisu potrebne za dijeljenje projekta i ignoriraju se putem .gitignore.
+
+Packages
+
+Direktorij Packages sadrži informacije o Unity paketima i njihovim verzijama koje projekt koristi.
+Ovaj direktorij je važan za ispravan rad projekta i uključuje se u Git repozitorij.
+
+ProjectSettings
+
+Direktorij ProjectSettings sadrži konfiguraciju projekta, uključujući grafičke postavke, input, build opcije i ostale postavke.
+Potrebno ga je verzionirati kako bi svi članovi tima imali iste postavke projekta.
+
+UserSettings
+
+Direktorij UserSettings sadrži postavke specifične za pojedinog korisnika i računalo.
+Ovaj direktorij se ne dodaje u Git, jer se razlikuje od korisnika do korisnika.
+
+.vscode
+
+Direktorij .vscode sadrži postavke Visual Studio Code editora (npr. preporučena proširenja).
+Ovisno o projektu, može se ignorirati ili uključiti, ali najčešće se ne verzionira.
+
+.gitignore datoteka
+
+Datoteka .gitignore služi za definiranje koje datoteke i direktoriji se ne smiju dodati u Git repozitorij.
+
+U ovom projektu .gitignore sprječava dodavanje:
+
+direktorija Library
+
+direktorija Logs
+
+direktorija UserSettings
+
+privremenih i automatski generiranih datoteka
+
+build i cache datoteka
+
+Time se repozitorij održava čistim, manjim i preglednijim, a izbjegavaju se nepotrebne datoteke koje se mogu ponovno generirati.
